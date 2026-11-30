@@ -15,6 +15,7 @@ def subtotal() :
     sub = 0
     for i in Calculator.subtotals.values() :
         sub += i
+    return sub
 
 class Discount :
     threshold = 50
