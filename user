@@ -1,0 +1,8 @@
+class User:
+    l=[]
+      def __init__(self,user)
+        if user not in l:
+            self.user=user
+            l.append(user)
+
+
