@@ -1,0 +1,27 @@
+from MenuItem import MenuItem
+class Confirmation :
+    def __init__(self, item, qty) :
+        self.item = item
+        self.qty = qty
+        
+    def has_stock(self):
+        if self.qty <= 0 : 
+            print("Quantity must be at least 1.")
+            return False
+        if self.item.available_qty < self.qty :
+            print("Only", self.item.available_qty, self.item, "left")
+            return False   
+        if self.item.available_qty == 0 :
+            print("There is no", self.item, "left")
+            return False
+        return True
+
+    def reduce_stock(self):
+        if self.qty <= 0:
+            print("Quantity must be at least 1.")
+            return False
+        if self.qty > self.item.available_qty:
+            print(f"Not enough stock for {self.item.code}: only {self.item.available_qty} left.")
+            return False
+        self.item.available_qty -= self.qty
+        return True
