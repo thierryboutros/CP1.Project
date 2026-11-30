@@ -1,0 +1,31 @@
+from MenuItem import MenuItem
+class Calculator :
+    subtotals = {}
+    def __init__(self, item, qty) :
+         self.item = item.strip()
+         self.qty = qty
+
+    def line_total(self):
+        self.__line_total = self.item.price*self.qty
+        Calculator.subtotals[self.item] = self.__line_total
+        
+    def get_linetotal(self) :
+        return self.__line_total
+def subtotal() :
+    sub = 0
+    for i in Calculator.subtotals.values() :
+        sub += i
+
+class Discount :
+    treshold = 50
+    discount = 0.1
+    
+    def __init__(self, subtotal) :
+        self.__subtotal = subtotal
+
+    def discount(self) :
+        if self.__subtotal >= Discount.treshold :
+            self.__subtotal = self.__subtotal - self.__subtotal*Discount.discount
+
+    def get_subtotal(self):
+        return self.__subtotal
