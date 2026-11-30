@@ -6,15 +6,15 @@ from calculator import Calculator, Discount, subtotal
 owner = "Owner258"
 
 username = input("Enter name: ")
-if username == owner :
+if username == "owner" :
     while self.end=False:
-    u=input('please input your name').strip().lower()
-    if u==passcode:
-        u=Owner('Owner')
-        print('1-Make change to menu')
-        print('2- Display data')
-        print('3- Change stock')
-        print('4- End of the day')
+        u=input('please input your name').strip().lower()
+        if u==owner:
+            u=Owner('Owner')
+            print('1-Make change to menu')
+            print('2- Display data')
+            print('3- Change stock')
+            print('4- End of the day')
     x=int(input('Please eneter the task you want to initiate by number'))
     i=input('do you want to display the menu(yes/no)').lower().strip()
     if i == yes:
@@ -58,12 +58,27 @@ if username == owner :
             
             if z==2: 
         
-    
+    nb_items = int(input("How many items do you want to add to the menu? "))
+
+    for i in range(nb_items):
+
+        print("\nEnter item", i + 1)
+
+        code = input("Enter item code: ")
+        name = input("Enter item name: ")
+        price = float(input("Enter item price: "))
+        qty = int(input("Enter available quantity: "))
+
+        item = MenuItem(code, name, price, qty)
+        menu = Menu()
+        menu.add_item(item)
+
+    print("Menu created successfully!")
     
 else :
     subtotal = []
     while username != owner :
-        #get menu from class menu
+        menu.show_menu()
         order = {}
         subtotal = []
         nb_items = int(input("How many items do you want to purchase: "))
@@ -112,7 +127,10 @@ else :
             print("Subtotal:", sub)
             print("No discount")
             subtotal.append(sub)
-        
+        revenue = 0     
+        for i in subtotal :
+            revenue += i
+        print(revenue)
 
 
     
