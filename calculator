@@ -1,0 +1,17 @@
+from MenuItem import MenuItem
+class Calculator :
+    subtotals = {}
+    def __init__(self, item, qty) :
+         self.item = item.strip()
+         self.qty = qty
+
+    def line_total(self):
+        self.__line_total = self.item.price*self.qty
+        Calculator.subtotals[self.item] = self.__line_total
+        
+    def get_linetotal(self) :
+        return self.__line_total
+def subtotal() :
+    sub = 0
+    for i in Calculator.subtotals.values() :
+        sub += i
