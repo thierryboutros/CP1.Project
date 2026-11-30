@@ -17,14 +17,14 @@ def subtotal() :
         sub += i
 
 class Discount :
-    treshold = 50
+    threshold = 50
     discount = 0.1
     
     def __init__(self, subtotal) :
         self.__subtotal = subtotal
 
     def discount(self) :
-        if self.__subtotal >= Discount.treshold :
+        if self.__subtotal >= Discount.threshold :
             self.__subtotal = self.__subtotal - self.__subtotal*Discount.discount
 
     def get_subtotal(self):
