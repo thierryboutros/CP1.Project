@@ -10,11 +10,5 @@ class Confirmation :
         return True
 
     def reduce_stock(self):
-        if self.qty <= 0:
-            print("Quantity must be at least 1.")
-            return False
-        if self.qty > self.item.available_qty:
-            print(f"Not enough stock for {self.item.code}: only {self.item.available_qty} left.")
-            return False
         self.item.available_qty -= self.qty
         return True
