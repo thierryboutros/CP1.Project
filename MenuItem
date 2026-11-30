@@ -1,0 +1,38 @@
+class MenuItem:
+
+def __init__(self, code, name, price, available_qty):
+    self.code = str(code).strip()
+    self.name = str(name).strip()
+    self.price = price
+    self.available_qty = available_qty
+
+def is_valid(self):
+    if self.code == "":
+        print("Item code cannot be empty.")
+        return False
+    if self.name == "":
+        print("Item name cannot be empty.")
+        return False
+    if self.price <= 0:
+        print("Price must be greater than 0.")
+        return False
+    if self.available_qty < 0:
+        print("Available quantity cannot be negative.")
+        return False
+    return True
+
+def set_price(self, new_price):
+    if new_price <= 0:
+        print("Price must be greater than 0.")
+        return False
+    self.price = new_price
+    return True
+def add_stock(self, qty):
+    if qty <= 0:
+        print("Quantity must be at least 1.")
+        return False
+    self.available_qty += qty
+    return True
+
+def __str__(self):
+    return f"{self.code} {self.name} {self.price:.2f} stock: {self.available_qty}"
