@@ -1,0 +1,36 @@
+class Menu:
+
+def __init__(self):
+    self.items = {}
+
+def add_item(self, item):
+    if not item.is_valid():
+        return False
+    if item.code in self.items:
+        print(f"An item with code {item.code} already exists.")
+        return False
+    self.items[item.code] = item
+    return True
+
+def find_item(self, code):
+    code = str(code).strip()
+    if code in self.items:
+        return self.items[code]
+    return None
+
+def change_price(self, code, new_price):
+    item = self.find_item(code)
+    if item is None:
+        print(f"No item with code {code}.")
+        return False
+    return item.set_price(new_price)
+
+def get_all_items(self):
+    return list(self.items.values())
+
+def show_menu(self):
+    if len(self.items) == 0:
+        print("The menu is empty.")
+        return
+    for item in self.items.values():
+        print(item)
