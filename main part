@@ -33,7 +33,30 @@ if username == owner :
                     code=input('input the code of that item')
                     price=int(input('please input the prie of this item'))
                     available_qty=int(input('please enter the available quantity for this item'))
-                    
+              if x==3:
+                        x=input('enter item code')
+                        delete(self,x)
+             if i ==no:
+                 if x==1:
+                     print('1-Make change to an item price')
+                     print('2-Add a new item')
+                     print('3-Delete an item ')
+                     x=int(input('Please eneter the task you want to initiate by number'))
+                     if x==1:
+                         item=input('please input the item that you wish to edit price')
+                      u.change_price (self,item)
+                     if x==2:
+                         n=int(input('enter the number of items you wish to add'))
+                         for i in range(n):
+                             item=input('please input the item that you wish to add')
+                             code=input('input the code of that item')
+                             price=int(input('please input the prie of this item'))
+                             available_qty=int(input('please enter the available quantity for this item'))
+                     if x==3:
+                         x=input('enter item code')
+                         delete(self,x)
+            
+            if z==2: 
         
     
     
