@@ -5,14 +5,7 @@ class Confirmation :
         self.qty = qty
         
     def has_stock(self):
-        if self.qty <= 0 : 
-            print("Quantity must be at least 1. Order rejected.")
-            return False
-        if self.item.available_qty < self.qty and self.item.available_quatity != 0 :
-            print("Only", self.item.available_qty, self.item, "left. Order rejected.")
-            return False   
-        if self.item.available_qty == 0 :
-            print("There is no", self.item, "left. Order rejected.")
+        if self.qty <= 0 or self.item.available_qty < self.qty :
             return False
         return True
 
