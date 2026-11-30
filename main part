@@ -61,5 +61,43 @@ else :
             print("No discount")
             subtotal.append(sub)
         
+    # -*- coding: utf-8 -*-
+"""
+Spyder Editor
+
+This is a temporary script file.
+"""
+while self.end=False:
+    u=input('please input your name').strip().lower()
+    if u==passcode:
+        u=Owner('Owner')
+        print('1-Make change to menu')
+        print('2- Display data')
+        print('3- Change stock')
+        print('4- End of the day')
+    x=int(input('Please eneter the task you want to initiate by number'))
+    i=input('do you want to display the menu(yes/no)').lower().strip()
+    if i == yes:
+        if x==1:
+            print('1-Make change to an item price')
+            print('2-Add a new item')
+            print('3-Delete an item ')
+            x=int(input('Please eneter the task you want to initiate by number'))
+            if x==1:
+                item=input('please input the item that you wish to edit price')
+             u.change_price (self,item)
+            if x==2:
+                n=int(input('enter the number of items you wish to add'))
+                for i in range(n):
+                    item=input('please input the item that you wish to add')
+                    code=input('input the code of that item')
+                    price=int(input('please input the prie of this item'))
+                    available_qty=int(input('please enter the available quantity for this item'))
+                    
+        
     
+    
+    
+        
+
         
