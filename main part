@@ -1,7 +1,65 @@
 from MenuItem import MenuItem
 from Menu import Menu
 from Confirmation import Confirmation
-from calculator import Calculator, Discount, subtotal
+from calculator import Calculator, Discount, subtotal 
 
-password = "Owner"
-user = input(
+owner = "Owner258"
+
+username = input("Enter name: ")
+if username == owner :
+    pass
+else :
+    subtotal = []
+    while username != owner :
+        #get menu from class menu
+        order = {}
+        subtotal = []
+        nb_items = int(input("How many items do you want to purchase: "))
+        for i in range(nb_items) :
+            item = input("Enter item name: ")
+            qty = int(input("Enter the quantity of that item you desire to buy: "))
+            item = item.strip().lower()
+            order[item] = qty
+        
+        change = input("Do you want to change any item's quantity ?")
+        if change.strip().lower() == "yes" :
+            nb = int(input("How many items ?"))
+            for i in range (nb) :
+                item = input("Enter item name: ")
+                qty = int(input("Enter the quantity of that item you desire to buy: "))
+                item = item.strip().lower()
+                order[item] = qty
+         
+        insufficient_stock = False
+        for item, qty in order.items():
+            saving = Confirmation(item, qty)
+            if not saving.has_stock() :
+                print("Order declined. Not enough quantity of", item)
+                insuffcient_stock = True
+                break 
+        if insufficient_stock :
+            username = input("Enter name: ")
+            continue
+        
+        for item, qty in order.items():
+            saving = Confirmation(item, qty)
+            saving.reduce_stock
+            
+        print("Order confirmed.")
+        for item, qty in order.items():
+            duo = Calculator(item, qty)
+            duo.line_total()
+        sub = subtotal()
+        disc = Discount(sub) 
+        sub.discount()
+        if sub != sub.get_discount():
+            print("Subtotal before discount:", sub)
+            print("Subtotal after discount:", sub.get_subtotal())
+            subtotal.append(sub.get_subtotal())
+        else :
+            print("Subtotal:", sub)
+            print("No discount")
+            subtotal.append(sub)
+        
+    
+        
