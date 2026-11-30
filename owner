@@ -1,5 +1,5 @@
 class Owner:
-    import MenuItem
+    from MenuItem import MenuItem
     
     def __init__ (self, name, end=False):
         self.name1=name.lower().strip()
