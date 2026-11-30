@@ -1,0 +1,38 @@
+class Owner:
+    import MenuItem
+    
+    def __init__ (self, name, end=False):
+        self.name1=name.lower().strip()
+        self.end=False
+    
+        
+    def change_price (self,item):
+       
+        x=int(input('please enter the new price'))
+        if x>0:
+            item.price=x
+        else:
+            print('Invaid value')
+    
+    def delete(self,item):
+        del  item
+
+   
+    
+    def  total_ad(self,orders):
+        total=0
+        for i in orders:
+            total+=i
+            print(f'The total with discount is : {total}')
+   
+    def units (self,units):
+        print('the availaible quantites are :')
+        for i in units :
+            print (i,units[i])
+    
+    def change_stock(self,item):
+        y=int(input('please input ne stock level:'))
+        item.available_qty=y
+    
+    def eod (self):
+        self.end=True
